@@ -1,0 +1,18 @@
+@model Ocorrencia
+<div class="col-md-3"><label asp-for="Codigo" class="form-label"></label><input asp-for="Codigo" class="form-control" /></div>
+<div class="col-md-3"><label asp-for="DataOcorrencia" class="form-label"></label><input asp-for="DataOcorrencia" type="date" class="form-control" /></div>
+<div class="col-md-3"><label asp-for="Transportadora" class="form-label"></label><input asp-for="Transportadora" class="form-control" /></div>
+<div class="col-md-3"><label asp-for="AreaImpactada" class="form-label"></label><input asp-for="AreaImpactada" class="form-control" /></div>
+<div class="col-md-4"><label asp-for="TipoProblema" class="form-label"></label><input asp-for="TipoProblema" class="form-control" /></div>
+<div class="col-md-4"><label asp-for="ResponsavelId" class="form-label">Responsável</label><select asp-for="ResponsavelId" asp-items="ViewBag.Responsaveis" class="form-select"></select></div>
+<div class="col-md-2"><label asp-for="Prioridade" class="form-label"></label><select asp-for="Prioridade" asp-items="Html.GetEnumSelectList<Prioridade>()" class="form-select"></select></div>
+<div class="col-md-2"><label asp-for="Status" class="form-label"></label><select asp-for="Status" asp-items="Html.GetEnumSelectList<StatusOcorrencia>()" class="form-select"></select></div>
+<div class="col-md-3"><label asp-for="PrazoResposta" class="form-label"></label><input asp-for="PrazoResposta" type="datetime-local" class="form-control" /></div>
+<div class="col-md-2 form-check mt-4"><input asp-for="HouveParadaLinha" class="form-check-input"/><label asp-for="HouveParadaLinha" class="form-check-label"></label></div>
+<div class="col-md-2 form-check mt-4"><input asp-for="ParadaLinhaEvitada" class="form-check-input"/><label asp-for="ParadaLinhaEvitada" class="form-check-label"></label></div>
+<div class="col-12"><label asp-for="DescricaoProblema" class="form-label"></label><textarea asp-for="DescricaoProblema" class="form-control" rows="3"></textarea></div>
+<div class="col-12"><label asp-for="ImpactoCausado" class="form-label"></label><textarea asp-for="ImpactoCausado" class="form-control" rows="2"></textarea></div>
+<div class="col-md-4"><label asp-for="PlanoAcao" class="form-label"></label><textarea asp-for="PlanoAcao" class="form-control"></textarea></div>
+<div class="col-md-4"><label asp-for="CausaRaiz" class="form-label"></label><textarea asp-for="CausaRaiz" class="form-control"></textarea></div>
+<div class="col-md-4"><label asp-for="AcaoCorretiva" class="form-label"></label><textarea asp-for="AcaoCorretiva" class="form-control"></textarea></div>
+<div class="col-md-3"><label asp-for="DataConclusao" class="form-label"></label><input asp-for="DataConclusao" type="datetime-local" class="form-control" /></div>

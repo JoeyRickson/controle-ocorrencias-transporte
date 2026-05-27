@@ -1,0 +1,12 @@
+@model DashboardViewModel
+<h2>Dashboard de Ocorrências de Transporte</h2>
+<div class="row g-3 mb-4">
+ <div class="col-md-3"><div class="card border-primary"><div class="card-body"><small>Abertas</small><h3>@Model.TotalAbertas</h3></div></div></div>
+ <div class="col-md-3"><div class="card border-success"><div class="card-body"><small>Resolvidas</small><h3>@Model.TotalResolvidas</h3></div></div></div>
+ <div class="col-md-3"><div class="card border-danger"><div class="card-body"><small>Atrasadas</small><h3>@Model.TotalAtrasadas</h3></div></div></div>
+ <div class="col-md-3"><div class="card border-warning"><div class="card-body"><small>Paradas/Evitadas</small><h3>@Model.ParadasLinha / @Model.ParadasEvitadas</h3></div></div></div>
+</div>
+<div class="alert alert-info">Tempo médio de resolução: <strong>@Model.TempoMedioResolucaoHoras.ToString("N1") horas</strong></div>
+<h4>Ocorrências críticas</h4>
+<table class="table table-sm table-hover"><thead><tr><th>Código</th><th>Transportadora</th><th>Área</th><th>Prazo</th><th>Status</th></tr></thead><tbody>@foreach(var x in Model.Criticas){<tr class="table-danger"><td>@x.Codigo</td><td>@x.Transportadora</td><td>@x.AreaImpactada</td><td>@x.PrazoResposta.ToString("dd/MM/yyyy HH:mm")</td><td>@x.Status</td></tr>}</tbody></table>
+<div class="row"><div class="col-md-4"><h5>Por transportadora</h5><ul class="list-group">@foreach(var i in Model.PorTransportadora){<li class="list-group-item d-flex justify-content-between">@i.Key <span>@i.Value</span></li>}</ul></div><div class="col-md-4"><h5>Por área</h5><ul class="list-group">@foreach(var i in Model.PorArea){<li class="list-group-item d-flex justify-content-between">@i.Key <span>@i.Value</span></li>}</ul></div><div class="col-md-4"><h5>Por prioridade</h5><ul class="list-group">@foreach(var i in Model.PorPrioridade){<li class="list-group-item d-flex justify-content-between">@i.Key <span>@i.Value</span></li>}</ul></div></div>

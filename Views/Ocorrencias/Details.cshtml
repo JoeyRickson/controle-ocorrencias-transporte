@@ -1,0 +1,89 @@
+@model Ocorrencia
+@using TransporteOcorrencias.Models
+
+@{
+    var perfil = Context.Session.GetString("UsuarioPerfil");
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2>@Model.Codigo</h2>
+
+    <div>
+        <a class="btn btn-primary" asp-action="Edit" asp-route-id="@Model.Id">
+            Editar
+        </a>
+
+        @if (perfil == "Administrador" && Model.Status != StatusOcorrencia.Resolvida)
+        {
+            <form asp-action="Resolver" method="post" style="display:inline;">
+                <input type="hidden" name="id" value="@Model.Id" />
+
+                <button class="btn btn-success"
+                        onclick="return confirm('Confirmar resolução desta ocorrência?')">
+                    Resolver ocorrência
+                </button>
+            </form>
+        }
+    </div>
+</div>
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h5>@Model.Transportadora - @Model.AreaImpactada</h5>
+
+        <p>@Model.DescricaoProblema</p>
+        <p><strong>Impacto:</strong> @Model.ImpactoCausado</p>
+
+        <p>
+            <strong>Prioridade:</strong> @Model.Prioridade |
+            <strong>Status:</strong> @Model.Status |
+            <strong>Responsável:</strong> @Model.Responsavel?.NomeCompleto
+        </p>
+
+        <p><strong>Prazo:</strong> @Model.PrazoResposta.ToString("dd/MM/yyyy HH:mm")</p>
+
+        @if (Model.DataConclusao != null)
+        {
+            <p><strong>Data de conclusão:</strong> @Model.DataConclusao?.ToString("dd/MM/yyyy HH:mm")</p>
+        }
+
+        <p><strong>Plano:</strong> @Model.PlanoAcao</p>
+        <p><strong>Causa raiz:</strong> @Model.CausaRaiz</p>
+        <p><strong>Ação corretiva:</strong> @Model.AcaoCorretiva</p>
+    </div>
+</div>
+
+<h4>Comentários / tratativas</h4>
+
+<form asp-action="Comentar" method="post" class="mb-3">
+    <input type="hidden" name="ocorrenciaId" value="@Model.Id" />
+
+    <textarea name="texto"
+              class="form-control mb-2"
+              placeholder="Registrar comentário, cobrança ou atualização"></textarea>
+
+    <button class="btn btn-outline-primary">
+        Registrar
+    </button>
+</form>
+
+@foreach (var c in Model.Comentarios.OrderByDescending(x => x.CriadoEm))
+{
+    <div class="border rounded p-2 mb-2">
+        <strong>@c.Usuario?.NomeCompleto</strong>
+        <small>@c.CriadoEm.ToString("dd/MM/yyyy HH:mm")</small>
+        <p>@c.Texto</p>
+    </div>
+}
+
+<h4 class="mt-4">Histórico</h4>
+
+<ul class="list-group">
+    @foreach (var h in Model.Historicos.OrderByDescending(x => x.CriadoEm))
+    {
+        <li class="list-group-item">
+            <strong>@h.CriadoEm.ToString("dd/MM/yyyy HH:mm")</strong>
+            - @h.Acao por @h.Usuario?.NomeCompleto
+        </li>
+    }
+</ul>

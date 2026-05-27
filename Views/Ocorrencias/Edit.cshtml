@@ -1,0 +1,7 @@
+@model Ocorrencia
+<h2>Editar ocorrência</h2>
+<form asp-action="Edit" method="post" class="row g-3">
+ <input type="hidden" asp-for="Id" /><input type="hidden" asp-for="CriadoPorId" /><input type="hidden" asp-for="CriadoEm" />
+ <partial name="_Form" model="Model" />
+ <div class="col-12"><button class="btn btn-primary">Salvar</button> <a asp-action="Details" asp-route-id="@Model.Id" class="btn btn-secondary">Voltar</a></div>
+</form>
